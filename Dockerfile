@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.4-slim AS build
+FROM --platform=$BUILDPLATFORM oven/bun:1.4.5-slim AS build
 
 WORKDIR /build
 
@@ -12,7 +12,7 @@ COPY static ./static
 
 RUN bun run build
 
-FROM joseluisq/static-web-server:2.44.1
+FROM joseluisq/static-web-server:2.44.3
 
 LABEL org.opencontainers.image.title="Blitz Relay Dashboard"
 LABEL org.opencontainers.image.description="A browser dashboard for monitoring and managing Blitz Relay servers"
