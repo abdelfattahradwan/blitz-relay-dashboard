@@ -14,7 +14,6 @@
     "dev": "vite dev",
     "format": "oxfmt",
     "lint": "oxfmt --check . && eslint --no-cache --concurrency auto .",
-    "prepare": "svelte-kit sync || echo ''",
     "preview": "vite preview"
   },
   "dependencies": {
