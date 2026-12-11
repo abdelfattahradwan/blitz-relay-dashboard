@@ -16,6 +16,21 @@
 
   let { data } = $props();
 
+  const relayVersion = $derived.by(() => {
+    if (data.relayVersion === null) {
+      return null;
+    }
+
+    const [major, minor, patch] = data.relayVersion.split(".", 3);
+
+    return { major: Number(major), minor: Number(minor), patch: Number(patch) };
+  });
+
+  const supportsTypedMetadata = $derived(
+    relayVersion !== null &&
+      (relayVersion.major > 1 || (relayVersion.major === 1 && relayVersion.minor >= 6)),
+  );
+
   const savedDisplayName = $derived(data.room.displayName);
 
   let displayName = $derived(savedDisplayName);
@@ -185,6 +200,7 @@
       relayConnection={data.relayConnection}
       code={data.room.code}
       metadata={data.room.metadata}
+      {supportsTypedMetadata}
     />
     <section class="panel flex flex-col gap-4">
       <h2 class="font-semibold">Clients</h2>

@@ -23,10 +23,12 @@
     relayConnection,
     code,
     metadata,
+    supportsTypedMetadata,
   }: {
     relayConnection: RelayConnection;
     code: string;
     metadata: Record<string, MetadataValue>;
+    supportsTypedMetadata: boolean;
   } = $props();
 
   let nextId = 0;
@@ -177,23 +179,26 @@
         aria-label="Metadata key"
         autocomplete="off"
         class={[
-          "field w-full min-w-0 font-mono sm:w-auto sm:flex-1",
+          "field min-w-0 flex-1 font-mono",
+          supportsTypedMetadata && "max-sm:basis-full",
           entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
         ]}
       />
-      <select
-        bind:value={entry.type}
-        disabled={entry.removed}
-        aria-label="Metadata value type"
-        class={[
-          "field w-32 font-mono",
-          entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
-        ]}
-      >
-        <option value="string">string</option>
-        <option value="number">number</option>
-        <option value="boolean">boolean</option>
-      </select>
+      {#if supportsTypedMetadata}
+        <select
+          bind:value={entry.type}
+          disabled={entry.removed}
+          aria-label="Metadata value type"
+          class={[
+            "field w-32 font-mono",
+            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+          ]}
+        >
+          <option value="string">string</option>
+          <option value="number">number</option>
+          <option value="boolean">boolean</option>
+        </select>
+      {/if}
       {#if entry.type === "string"}
         <input
           bind:value={entry.stringValue}
