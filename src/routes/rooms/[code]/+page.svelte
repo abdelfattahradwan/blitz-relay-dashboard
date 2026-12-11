@@ -13,8 +13,9 @@
     removeHost,
     RoomKind,
   } from "#/lib/utilities/relay-api.ts";
+  import type { PageProps } from "./$types";
 
-  let { data } = $props();
+  let { data }: PageProps = $props();
 
   const relayVersion = $derived.by(() => {
     if (data.relayVersion === null) {

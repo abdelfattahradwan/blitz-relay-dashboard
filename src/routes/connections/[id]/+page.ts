@@ -1,6 +1,7 @@
 import { error } from "@sveltejs/kit";
+import type { PageLoadEvent } from "./$types";
 
-export async function load({ parent, params }) {
+export async function load({ parent, params }: PageLoadEvent) {
   const parentData = await parent();
 
   for (const relayConnection of parentData.relayConnections) {

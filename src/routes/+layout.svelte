@@ -6,8 +6,9 @@
   import favicon from "#/lib/assets/favicon.ico";
   import Navbar from "#/lib/components/Navbar.svelte";
   import { setThemeState, ThemeState } from "#/lib/context/theme.svelte.ts";
+  import type { LayoutProps } from "./$types";
 
-  let { data, children } = $props();
+  let { data, children }: LayoutProps = $props();
 
   setThemeState(new ThemeState());
 </script>

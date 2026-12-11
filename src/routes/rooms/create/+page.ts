@@ -1,4 +1,6 @@
-export async function load({ parent }) {
+import type { PageLoadEvent } from "./$types";
+
+export async function load({ parent }: PageLoadEvent) {
   const parentData = await parent();
 
   return {

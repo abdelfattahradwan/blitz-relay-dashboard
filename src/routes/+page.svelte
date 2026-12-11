@@ -4,8 +4,9 @@
   import HealthIndicator from "#/lib/components/HealthIndicator.svelte";
   import LatencyGauge from "#/lib/components/LatencyGauge.svelte";
   import { pingRelay, RoomKind } from "#/lib/utilities/relay-api.ts";
+  import type { PageProps } from "./$types";
 
-  let { data } = $props();
+  let { data }: PageProps = $props();
 
   let latency = $state<number | null>();
 

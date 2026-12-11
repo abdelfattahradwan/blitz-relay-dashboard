@@ -5,8 +5,9 @@
   import Alert from "#/lib/components/Alert.svelte";
   import RoomBadges from "#/lib/components/RoomBadges.svelte";
   import { RoomKind, type RoomSnapshot } from "#/lib/utilities/relay-api.ts";
+  import type { PageProps } from "./$types";
 
-  let { data } = $props();
+  let { data }: PageProps = $props();
 
   const filterDefinitions = [
     {

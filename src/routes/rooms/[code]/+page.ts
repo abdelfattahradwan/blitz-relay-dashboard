@@ -7,8 +7,9 @@ import {
   RelayError,
   type RoomSnapshot,
 } from "#/lib/utilities/relay-api.ts";
+import type { PageLoadEvent } from "./$types";
 
-export async function load({ parent, params, depends, fetch }) {
+export async function load({ parent, params, depends, fetch }: PageLoadEvent) {
   depends("relay:room");
 
   const parentData = await parent();

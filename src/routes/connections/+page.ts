@@ -1,6 +1,7 @@
 import { getRelayVersion } from "#/lib/utilities/relay-api.ts";
+import type { PageLoadEvent } from "./$types";
 
-export async function load({ parent, fetch }) {
+export async function load({ parent, fetch }: PageLoadEvent) {
   const parentData = await parent();
   const relayVersions: Record<string, Promise<string | null>> = {};
 

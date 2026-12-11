@@ -10,8 +10,9 @@
     deleteRelayConnection,
     type RelayConnection,
   } from "#/lib/utilities/relay-connection.ts";
+  import type { PageProps } from "./$types";
 
-  let { data } = $props();
+  let { data }: PageProps = $props();
 
   let searchQuery = $state("");
 

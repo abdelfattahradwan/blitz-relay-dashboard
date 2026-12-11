@@ -4,8 +4,9 @@
   import Alert from "#/lib/components/Alert.svelte";
   import { getErrorMessage } from "#/lib/utilities/get-error-message.ts";
   import { createRoom } from "#/lib/utilities/relay-api.ts";
+  import type { PageProps } from "./$types";
 
-  let { data } = $props();
+  let { data }: PageProps = $props();
 
   let creating = $state(false);
 

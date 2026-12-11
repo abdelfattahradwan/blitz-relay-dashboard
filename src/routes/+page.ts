@@ -1,7 +1,8 @@
 import { getErrorMessage } from "#/lib/utilities/get-error-message.ts";
 import { getRelayVersion, getRooms } from "#/lib/utilities/relay-api.ts";
+import type { PageLoadEvent } from "./$types";
 
-export async function load({ parent, depends, fetch }) {
+export async function load({ parent, depends, fetch }: PageLoadEvent) {
   depends("relay:rooms");
 
   const parentData = await parent();
