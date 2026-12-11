@@ -99,7 +99,10 @@ async function request(
     throw new RelayError(options.notFoundMessage, 404);
   }
 
-  throw new RelayError(`The relay responded with HTTP status ${response.status}.`, response.status);
+  throw new RelayError(
+    `The relay responded with HTTP status ${response.status.toString()}.`,
+    response.status,
+  );
 }
 
 export async function pingRelay(
@@ -135,7 +138,7 @@ export async function checkRelayHealth(
   }
 
   if (!response.ok) {
-    return `The relay responded with HTTP status ${response.status}.`;
+    return `The relay responded with HTTP status ${response.status.toString()}.`;
   }
 
   return null;
@@ -157,7 +160,7 @@ export async function getRelayVersion(
     throw error;
   }
 
-  const relayVersion: RelayVersion = await response.json();
+  const relayVersion = await (response.json() as Promise<RelayVersion>);
   return relayVersion.version;
 }
 
@@ -166,8 +169,7 @@ export async function getRooms(
   fetcher: typeof fetch = fetch,
 ): Promise<Array<RoomSnapshot>> {
   const response = await request(relayConnection, "/rooms", { method: "GET" }, fetcher);
-  const rooms: Array<RoomSnapshot> = await response.json();
-  return rooms;
+  return response.json() as Promise<Array<RoomSnapshot>>;
 }
 
 export async function getRoom(
@@ -184,8 +186,7 @@ export async function getRoom(
     },
     fetcher,
   );
-  const room: RoomSnapshot = await response.json();
-  return room;
+  return response.json() as Promise<RoomSnapshot>;
 }
 
 export async function getRoomClients(
@@ -202,8 +203,7 @@ export async function getRoomClients(
     },
     fetcher,
   );
-  const clients: Array<RoomClient> = await response.json();
-  return clients;
+  return response.json() as Promise<Array<RoomClient>>;
 }
 
 export async function createRoom(
@@ -220,8 +220,7 @@ export async function createRoom(
     },
     fetcher,
   );
-  const room: RoomSnapshot = await response.json();
-  return room;
+  return response.json() as Promise<RoomSnapshot>;
 }
 
 export async function patchRoom(
@@ -240,8 +239,7 @@ export async function patchRoom(
     },
     fetcher,
   );
-  const room: RoomSnapshot = await response.json();
-  return room;
+  return response.json() as Promise<RoomSnapshot>;
 }
 
 export async function deleteRoom(
@@ -268,10 +266,10 @@ export async function kickClient(
 ): Promise<void> {
   await request(
     relayConnection,
-    `/rooms/${encodeURIComponent(code)}/clients/${virtualClientId}`,
+    `/rooms/${encodeURIComponent(code)}/clients/${virtualClientId.toString()}`,
     {
       method: "DELETE",
-      notFoundMessage: `There is no client with ID ${virtualClientId} in this room.`,
+      notFoundMessage: `There is no client with ID ${virtualClientId.toString()} in this room.`,
     },
     fetcher,
   );

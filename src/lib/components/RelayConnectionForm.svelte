@@ -45,7 +45,7 @@
           await goto(resolve("/connections"), { invalidate: ["relay:connections"] });
         } else {
           await addRelayConnection(details);
-          await goto(resolve("/"), { invalidate: ["relay:connections"] });
+          await goto(resolve("/(connected)"), { invalidate: ["relay:connections"] });
         }
       } catch {
         errorMessage =

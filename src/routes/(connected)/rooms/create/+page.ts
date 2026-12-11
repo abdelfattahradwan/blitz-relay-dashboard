@@ -5,6 +5,6 @@ export async function load({ parent }: PageLoadEvent) {
 
   return {
     title: "Create room · Blitz Relay Dashboard",
-    relayConnection: parentData.relayConnection!,
+    relayConnection: parentData.relayConnection,
   };
 }

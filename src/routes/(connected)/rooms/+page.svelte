@@ -171,9 +171,9 @@
         class="button button-secondary flex-1 sm:hidden"
       >
         <SlidersHorizontalIcon size={16} />
-        {activeFilterCount > 0 ? `Filters (${activeFilterCount})` : "Filters"}
+        {activeFilterCount > 0 ? `Filters (${activeFilterCount.toString()})` : "Filters"}
       </button>
-      <a href={resolve("/rooms/create")} class="button button-primary max-sm:flex-1">
+      <a href={resolve("/(connected)/rooms/create")} class="button button-primary max-sm:flex-1">
         <PlusIcon size={16} />
         Create room
       </a>
@@ -194,7 +194,7 @@
       <div class="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] gap-4">
         {#each filteredRooms as room (room.code)}
           <a
-            href={resolve("/rooms/[code]", { code: room.code })}
+            href={resolve("/(connected)/rooms/[code]", { code: room.code })}
             class="panel flex flex-col gap-4 transition-[translate,border-color] fine-hover:hover:-translate-y-0.5 fine-hover:hover:border-primary-line-strong"
           >
             <div class="flex items-start justify-between gap-4">

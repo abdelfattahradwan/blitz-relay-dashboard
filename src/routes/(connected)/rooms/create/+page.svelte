@@ -23,12 +23,12 @@
     try {
       const room = await createRoom(data.relayConnection, {
         maximumClients: Number(formData.get("maximumClients")),
-        displayName: String(formData.get("displayName")),
+        displayName: formData.get("displayName") as string,
         isPublic: formData.has("isPublic"),
         metadata: null,
       });
 
-      await goto(resolve("/rooms/[code]", { code: room.code }));
+      await goto(resolve("/(connected)/rooms/[code]", { code: room.code }));
     } catch (error) {
       errorMessage = getErrorMessage(error);
     } finally {
@@ -64,7 +64,7 @@
       <Alert tone="danger">{errorMessage}</Alert>
     {/if}
     <div class="flex justify-end gap-2">
-      <a href={resolve("/rooms")} class="button button-secondary">Cancel</a>
+      <a href={resolve("/(connected)/rooms")} class="button button-secondary">Cancel</a>
       <button type="submit" disabled={creating} class="button button-primary">
         {creating ? "Creating…" : "Create room"}
       </button>

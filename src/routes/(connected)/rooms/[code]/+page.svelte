@@ -84,7 +84,7 @@
   }
 
   async function kick(kickedClientId: number) {
-    if (!window.confirm(`Kick client ${kickedClientId} from room ${data.room.code}?`)) {
+    if (!window.confirm(`Kick client ${kickedClientId.toString()} from room ${data.room.code}?`)) {
       return;
     }
 
@@ -94,7 +94,7 @@
 
     try {
       await kickClient(data.relayConnection, data.room.code, kickedClientId);
-      kickMessage = `Client ${kickedClientId} was kicked.`;
+      kickMessage = `Client ${kickedClientId.toString()} was kicked.`;
       virtualClientId = null;
       await invalidate("relay:room");
     } catch (error) {
@@ -140,7 +140,7 @@
 
     try {
       await deleteRoom(data.relayConnection, data.room.code);
-      await goto(resolve("/rooms"));
+      await goto(resolve("/(connected)/rooms"));
     } catch (error) {
       deleteError = getErrorMessage(error);
     } finally {

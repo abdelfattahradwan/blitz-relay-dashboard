@@ -44,7 +44,7 @@
 
     try {
       await activateRelayConnection(relayConnection.id);
-      await goto(resolve("/"), { invalidate: ["relay:connections"] });
+      await goto(resolve("/(connected)"), { invalidate: ["relay:connections"] });
     } catch (error) {
       errorMessage = getErrorMessage(error);
     } finally {

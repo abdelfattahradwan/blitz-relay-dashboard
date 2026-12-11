@@ -13,7 +13,7 @@ export async function load({ parent, params, depends, fetch }: PageLoadEvent) {
   depends("relay:room");
 
   const parentData = await parent();
-  const relayConnection = parentData.relayConnection!;
+  const relayConnection = parentData.relayConnection;
 
   let room: RoomSnapshot;
   let relayVersion: string | null;

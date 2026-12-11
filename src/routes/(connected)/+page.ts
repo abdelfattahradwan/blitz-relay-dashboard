@@ -6,7 +6,7 @@ export async function load({ parent, depends, fetch }: PageLoadEvent) {
   depends("relay:rooms");
 
   const parentData = await parent();
-  const relayConnection = parentData.relayConnection!;
+  const relayConnection = parentData.relayConnection;
   const title = "Overview · Blitz Relay Dashboard";
 
   try {

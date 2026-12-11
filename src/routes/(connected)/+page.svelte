@@ -65,7 +65,9 @@
       latency = await pingRelay(url);
 
       if (active) {
-        timeout = window.setTimeout(ping, 2_000);
+        timeout = window.setTimeout(() => {
+          void ping();
+        }, 2_000);
       }
     }
 
@@ -138,14 +140,18 @@
         {@render stat(
           "Rooms",
           stats.rooms,
-          `${stats.ephemeralRooms} ephemeral · ${stats.persistentRooms} persistent`,
+          `${stats.ephemeralRooms.toString()} ephemeral · ${stats.persistentRooms.toString()} persistent`,
         )}
         {@render stat("Connected clients", stats.connectedClients)}
-        {@render stat("Public rooms", stats.publicRooms, `${stats.privateRooms} private`)}
+        {@render stat(
+          "Public rooms",
+          stats.publicRooms,
+          `${stats.privateRooms.toString()} private`,
+        )}
         {@render stat(
           "Rooms without a host",
           stats.hostlessRooms,
-          `${stats.pendingHostClaims} pending host ${stats.pendingHostClaims === 1 ? "claim" : "claims"}`,
+          `${stats.pendingHostClaims.toString()} pending host ${stats.pendingHostClaims === 1 ? "claim" : "claims"}`,
         )}
       </div>
     {:else}

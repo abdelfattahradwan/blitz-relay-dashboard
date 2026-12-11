@@ -25,8 +25,8 @@
   let connectionSwitcher = $state<HTMLElement>();
 
   const destinations = [
-    { route: "/", label: "Home" },
-    { route: "/rooms", label: "Rooms" },
+    { route: "/(connected)", label: "Home" },
+    { route: "/(connected)/rooms", label: "Rooms" },
     { route: "/connections", label: "Connections" },
   ] as const;
 
@@ -45,7 +45,7 @@
 
     try {
       await activateRelayConnection(id);
-      await goto(resolve("/"), { invalidate: ["relay:connections"] });
+      await goto(resolve("/(connected)"), { invalidate: ["relay:connections"] });
       close();
     } catch (error) {
       switchError = getErrorMessage(error);
@@ -79,8 +79,8 @@
 {#snippet links(onclick?: () => void)}
   {#each destinations as destination (destination.route)}
     {@const current =
-      destination.route === "/"
-        ? page.route.id === "/"
+      destination.route === "/(connected)"
+        ? page.route.id === "/(connected)"
         : page.route.id?.startsWith(destination.route)}
     <a
       href={resolve(destination.route)}
@@ -96,7 +96,7 @@
 <nav
   class="relative z-10 flex items-center gap-2 border-b border-line bg-surface-raised px-4 py-2 shadow-(--shadow-bar)"
 >
-  <a href={resolve("/")} class="me-auto flex items-center gap-2 font-semibold">
+  <a href={resolve("/(connected)")} class="me-auto flex items-center gap-2 font-semibold">
     <img src={favicon} alt="" class="size-6" />
     Blitz Relay
   </a>
