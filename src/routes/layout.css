@@ -245,7 +245,7 @@
   }
 
   @variant fine-hover {
-    &:hover:not(:focus-visible) {
+    &:hover:not(:focus-visible, :disabled) {
       @apply border-line-strong;
     }
   }

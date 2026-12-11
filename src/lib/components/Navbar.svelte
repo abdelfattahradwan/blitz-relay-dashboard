@@ -119,7 +119,7 @@
     id="connection-switcher"
     bind:this={connectionSwitcher}
     popover
-    class="connection-switcher panel gap-2 p-2!"
+    class="connection-switcher panel gap-2 p-2"
   >
     {@render connections(() => {
       connectionSwitcher?.hidePopover();

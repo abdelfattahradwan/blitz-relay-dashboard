@@ -181,7 +181,7 @@
         class={[
           "field min-w-0 flex-1 font-mono",
           supportsTypedMetadata && "max-sm:basis-full",
-          entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+          entry.removed && "border-danger-line bg-danger-surface text-danger-fg",
         ]}
       />
       {#if supportsTypedMetadata}
@@ -191,7 +191,7 @@
           aria-label="Metadata value type"
           class={[
             "field w-32 font-mono",
-            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+            entry.removed && "border-danger-line bg-danger-surface text-danger-fg",
           ]}
         >
           <option value="string">string</option>
@@ -208,7 +208,7 @@
           autocomplete="off"
           class={[
             "field min-w-0 flex-1 font-mono",
-            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+            entry.removed && "border-danger-line bg-danger-surface text-danger-fg",
           ]}
         />
       {:else if entry.type === "number"}
@@ -223,7 +223,7 @@
           autocomplete="off"
           class={[
             "field min-w-0 flex-1 font-mono",
-            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+            entry.removed && "border-danger-line bg-danger-surface text-danger-fg",
           ]}
         />
       {:else}
@@ -233,7 +233,7 @@
           aria-label="Metadata value"
           class={[
             "field min-w-0 flex-1 font-mono",
-            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+            entry.removed && "border-danger-line bg-danger-surface text-danger-fg",
           ]}
         >
           <option value={true}>true</option>
