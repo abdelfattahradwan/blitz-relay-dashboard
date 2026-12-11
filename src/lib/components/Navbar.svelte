@@ -57,17 +57,16 @@
 
 {#snippet connections(close: () => void)}
   {#each relayConnections as connection (connection.id)}
-    {@const current = connection.id === relayConnection.id}
     <button
       type="button"
       onclick={() => {
         void switchConnection(connection.id, close);
       }}
       disabled={switching}
-      aria-current={current ? "true" : undefined}
+      aria-current={connection.id === relayConnection.id ? "true" : undefined}
       class="flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-sm font-medium text-fg-secondary disabled:cursor-not-allowed disabled:opacity-50 aria-[current=true]:text-primary-fg fine-hover:hover:bg-surface-strong fine-hover:hover:not-aria-[current=true]:text-fg"
     >
-      <CheckIcon size={16} class={["shrink-0", !current && "invisible"]} />
+      <CheckIcon size={16} class="invisible shrink-0 in-aria-current:visible" />
       <span class="truncate">{connection.name}</span>
     </button>
   {/each}
@@ -78,14 +77,16 @@
 
 {#snippet links(onclick?: () => void)}
   {#each destinations as destination (destination.route)}
-    {@const current =
-      destination.route === "/(connected)"
-        ? page.route.id === "/(connected)"
-        : page.route.id?.startsWith(destination.route)}
     <a
       href={resolve(destination.route)}
       {onclick}
-      aria-current={current ? "page" : undefined}
+      aria-current={(
+        destination.route === "/(connected)"
+          ? page.route.id === "/(connected)"
+          : page.route.id?.startsWith(destination.route)
+      )
+        ? "page"
+        : undefined}
       class="flex h-10 items-center rounded-md border border-transparent px-3 text-sm font-medium text-fg-secondary aria-[current=page]:chip aria-[current=page]:border-primary-line aria-[current=page]:from-primary-surface-raised aria-[current=page]:to-primary-surface aria-[current=page]:text-primary-fg fine-hover:hover:not-aria-[current=page]:bg-surface-strong fine-hover:hover:not-aria-[current=page]:text-fg"
     >
       {destination.label}

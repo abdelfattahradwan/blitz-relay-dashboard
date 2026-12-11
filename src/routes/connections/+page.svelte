@@ -91,7 +91,7 @@
       <Alert tone="danger">{errorMessage}</Alert>
     {/if}
     {#each filteredRelayConnections as relayConnection (relayConnection.id)}
-      {@const active = relayConnection.id === data.relayConnection?.id}
+      {const active = $derived(relayConnection.id === data.relayConnection?.id)}
       <section class="panel flex items-center gap-4">
         <div class="flex min-w-0 flex-1 flex-col gap-1">
           <div class="flex min-w-0 items-center gap-2">
