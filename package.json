@@ -16,13 +16,11 @@
     "lint": "oxfmt --check . && eslint --no-cache --concurrency auto .",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@lucide/svelte": "^1.90.0"
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@lucide/svelte": "^1.90.0",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

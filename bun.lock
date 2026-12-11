@@ -4,13 +4,11 @@
   "workspaces": {
     "": {
       "name": "blitz-relay-dashboard",
-      "dependencies": {
+      "devDependencies": {
+        "@eslint/js": "^10.0.1",
         "@fontsource-variable/geist": "^5.3.1",
         "@fontsource-variable/geist-mono": "^5.3.1",
         "@lucide/svelte": "^1.90.0",
-      },
-      "devDependencies": {
-        "@eslint/js": "^10.0.1",
         "@sveltejs/adapter-static": "^4.0.1",
         "@sveltejs/kit": "^3.5.2",
         "@sveltejs/vite-plugin-svelte": "^7.3.3",
