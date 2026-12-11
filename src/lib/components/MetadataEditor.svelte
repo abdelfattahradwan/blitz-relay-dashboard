@@ -3,13 +3,18 @@
   import { invalidate } from "$app/navigation";
   import Alert from "#/lib/components/Alert.svelte";
   import { getErrorMessage } from "#/lib/utilities/get-error-message.ts";
-  import { patchRoom } from "#/lib/utilities/relay-api.ts";
+  import { patchRoom, type MetadataValue } from "#/lib/utilities/relay-api.ts";
   import type { RelayConnection } from "#/lib/utilities/relay-connection.ts";
+
+  type MetadataType = "string" | "number" | "boolean";
 
   type MetadataEntry = {
     id: number;
     key: string;
-    value: string;
+    type: MetadataType;
+    stringValue: string;
+    numberValue: number | undefined;
+    booleanValue: boolean;
     persisted: boolean;
     removed: boolean;
   };
@@ -21,19 +26,24 @@
   }: {
     relayConnection: RelayConnection;
     code: string;
-    metadata: Record<string, string>;
+    metadata: Record<string, MetadataValue>;
   } = $props();
 
   let nextId = 0;
 
-  function toMetadataEntries(metadata: Record<string, string>): Array<MetadataEntry> {
+  function toMetadataEntries(metadata: Record<string, MetadataValue>): Array<MetadataEntry> {
     const entries = $state<Array<MetadataEntry>>([]);
 
     for (const key in metadata) {
+      const value = metadata[key];
+
       entries.push({
         id: nextId++,
         key,
-        value: metadata[key],
+        type: typeof value as MetadataType,
+        stringValue: typeof value === "string" ? value : "",
+        numberValue: typeof value === "number" ? value : undefined,
+        booleanValue: value === true,
         persisted: true,
         removed: false,
       });
@@ -42,19 +52,32 @@
     return entries;
   }
 
-  function toMetadata(entries: Array<MetadataEntry>): Record<string, string> {
-    const metadata: Record<string, string> = {};
+  function toMetadata(entries: Array<MetadataEntry>): Record<string, MetadataValue> {
+    const metadata: Record<string, MetadataValue> = {};
 
     for (const entry of entries) {
-      if (!entry.removed && entry.key !== "") {
-        metadata[entry.key] = entry.value;
+      if (entry.removed || entry.key === "") {
+        continue;
+      }
+
+      if (entry.type === "string") {
+        metadata[entry.key] = entry.stringValue;
+      } else if (entry.type === "number") {
+        if (entry.numberValue !== undefined) {
+          metadata[entry.key] = entry.numberValue;
+        }
+      } else {
+        metadata[entry.key] = entry.booleanValue;
       }
     }
 
     return metadata;
   }
 
-  function isMetadataEqual(left: Record<string, string>, right: Record<string, string>): boolean {
+  function isMetadataEqual(
+    left: Record<string, MetadataValue>,
+    right: Record<string, MetadataValue>,
+  ): boolean {
     for (const key in left) {
       if (!Object.hasOwn(right, key) || left[key] !== right[key]) {
         return false;
@@ -70,7 +93,7 @@
     return true;
   }
 
-  let latestMetadata: Record<string, string> = {};
+  let latestMetadata: Record<string, MetadataValue> = {};
 
   const savedMetadata = $derived.by(() => {
     if (!isMetadataEqual(metadata, latestMetadata)) {
@@ -106,7 +129,7 @@
   async function save(event: SubmitEvent) {
     event.preventDefault();
 
-    const metadataToAdd: Record<string, string> = {};
+    const metadataToAdd: Record<string, MetadataValue> = {};
     const metadataToRemove: Array<string> = [];
 
     let hasMetadataToAdd = false;
@@ -146,7 +169,7 @@
 <form onsubmit={save} class="panel flex flex-col gap-4">
   <h2 class="font-semibold">Metadata</h2>
   {#each entries as entry, index (entry.id)}
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <input
         bind:value={entry.key}
         disabled={entry.removed}
@@ -154,21 +177,64 @@
         aria-label="Metadata key"
         autocomplete="off"
         class={[
-          "field flex-1 font-mono",
+          "field w-full min-w-0 font-mono sm:w-auto sm:flex-1",
           entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
         ]}
       />
-      <input
-        bind:value={entry.value}
+      <select
+        bind:value={entry.type}
         disabled={entry.removed}
-        placeholder="Value"
-        aria-label="Metadata value"
-        autocomplete="off"
+        aria-label="Metadata value type"
         class={[
-          "field flex-1 font-mono",
+          "field w-32 font-mono",
           entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
         ]}
-      />
+      >
+        <option value="string">string</option>
+        <option value="number">number</option>
+        <option value="boolean">boolean</option>
+      </select>
+      {#if entry.type === "string"}
+        <input
+          bind:value={entry.stringValue}
+          disabled={entry.removed}
+          placeholder="Value"
+          aria-label="Metadata value"
+          autocomplete="off"
+          class={[
+            "field min-w-0 flex-1 font-mono",
+            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+          ]}
+        />
+      {:else if entry.type === "number"}
+        <input
+          bind:value={entry.numberValue}
+          type="number"
+          step="any"
+          required
+          disabled={entry.removed}
+          placeholder="Value"
+          aria-label="Metadata value"
+          autocomplete="off"
+          class={[
+            "field min-w-0 flex-1 font-mono",
+            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+          ]}
+        />
+      {:else}
+        <select
+          bind:value={entry.booleanValue}
+          disabled={entry.removed}
+          aria-label="Metadata value"
+          class={[
+            "field min-w-0 flex-1 font-mono",
+            entry.removed && "border-danger-line! bg-danger-surface! text-danger-fg",
+          ]}
+        >
+          <option value={true}>true</option>
+          <option value={false}>false</option>
+        </select>
+      {/if}
       {#if entry.removed}
         <button
           type="button"
@@ -212,7 +278,10 @@
         entries.push({
           id: nextId++,
           key: "",
-          value: "",
+          type: "string",
+          stringValue: "",
+          numberValue: undefined,
+          booleanValue: false,
           persisted: false,
           removed: false,
         });

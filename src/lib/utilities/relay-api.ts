@@ -5,6 +5,8 @@ export const RoomKind = {
   PersistentReserved: 1,
 } as const;
 
+export type MetadataValue = string | number | boolean;
+
 export type RoomSnapshot = {
   code: string;
   kind: (typeof RoomKind)[keyof typeof RoomKind];
@@ -14,7 +16,7 @@ export type RoomSnapshot = {
   connectedClientCount: number;
   hasHost: boolean;
   hasPendingHostClaim: boolean;
-  metadata: Record<string, string>;
+  metadata: Record<string, MetadataValue>;
 };
 
 type RelayVersion = {
@@ -30,12 +32,12 @@ export type CreateRoomRequest = {
   maximumClients: number;
   displayName: string;
   isPublic: boolean;
-  metadata: Record<string, string> | null;
+  metadata: Record<string, MetadataValue> | null;
 };
 
 export type PatchRoomRequest = {
   displayName: string | null;
-  metadataToAdd: Record<string, string> | null;
+  metadataToAdd: Record<string, MetadataValue> | null;
   metadataToRemove: Array<string> | null;
 };
 
